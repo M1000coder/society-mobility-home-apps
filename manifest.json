@@ -1,0 +1,1456 @@
+{
+  "family": "Wave 3 — Society, Mobility & Home",
+  "licence": "MIT",
+  "count": 40,
+  "offline": true,
+  "apps": [
+    {
+      "n": 1,
+      "id": "civic-steps",
+      "name": "Civic Steps",
+      "category": "Society & Rights",
+      "tagline": "Turn an administrative procedure into dated, checkable steps with business-day deadlines.",
+      "file": "apps/01-civic-steps.html",
+      "icon": "§",
+      "hue": 210,
+      "bytes": 10147,
+      "tests": [
+        {
+          "input": {
+            "docsHave": 5,
+            "docsNeed": 5,
+            "businessDays": 10,
+            "daysWaited": 0,
+            "channel": "online"
+          },
+          "key": "readinessPct",
+          "expected": 100
+        },
+        {
+          "input": {
+            "docsHave": 1,
+            "docsNeed": 4,
+            "businessDays": 5,
+            "daysWaited": 20,
+            "channel": "post"
+          },
+          "key": "missingDocs",
+          "expected": 3
+        }
+      ],
+      "note": "Educational planner only. Verify the current procedure and deadline on the official service-public.fr page for your situation.",
+      "storageKey": "wave3-civic-steps"
+    },
+    {
+      "n": 2,
+      "id": "aid-navigator",
+      "name": "Aid Navigator",
+      "category": "Society & Rights",
+      "tagline": "Screen possible social aids with transparent, editable rules — then verify on official simulators.",
+      "file": "apps/02-aid-navigator.html",
+      "icon": "◍",
+      "hue": 150,
+      "bytes": 10464,
+      "tests": [
+        {
+          "input": {
+            "household": 2,
+            "monthlyIncome": 1000,
+            "rent": 600,
+            "children": 1,
+            "status": "unemployed"
+          },
+          "key": "screeningScore",
+          "expected": 100
+        },
+        {
+          "input": {
+            "household": 1,
+            "monthlyIncome": 4000,
+            "rent": 800,
+            "children": 0,
+            "status": "employed"
+          },
+          "key": "signalsFound",
+          "expected": 0
+        }
+      ],
+      "note": "Screening simulation, not an entitlement decision. Confirm with official simulators (e.g. mesdroitssociaux.gouv.fr) and your local services.",
+      "storageKey": "wave3-aid-navigator"
+    },
+    {
+      "n": 3,
+      "id": "housing-evidence",
+      "name": "Housing Evidence",
+      "category": "Society & Rights",
+      "tagline": "Build a dated, exportable evidence dossier for housing problems and follow-ups.",
+      "file": "apps/03-housing-evidence.html",
+      "icon": "⌂",
+      "hue": 25,
+      "bytes": 10252,
+      "tests": [
+        {
+          "input": {
+            "severity": 5,
+            "daysOpen": 90,
+            "reminders": 3,
+            "photos": 8,
+            "landlordReply": "none"
+          },
+          "key": "urgencyScore",
+          "expected": 100
+        },
+        {
+          "input": {
+            "severity": 1,
+            "daysOpen": 2,
+            "reminders": 0,
+            "photos": 0,
+            "landlordReply": "fixed"
+          },
+          "key": "escalationDue",
+          "expected": 0
+        }
+      ],
+      "note": "Organisation tool, not legal advice. Local ADIL offices and tenant associations give free guidance in France.",
+      "storageKey": "wave3-housing-evidence"
+    },
+    {
+      "n": 4,
+      "id": "energy-label",
+      "name": "Energy Label Lab",
+      "category": "Environment",
+      "tagline": "Decode a home energy rating: class, yearly cost and CO₂ from kWh/m².",
+      "file": "apps/04-energy-label.html",
+      "icon": "A",
+      "hue": 95,
+      "bytes": 10029,
+      "tests": [
+        {
+          "input": {
+            "kwhM2": 50,
+            "area": 100,
+            "priceKwh": 0.2,
+            "heating": "electric"
+          },
+          "key": "annualCostEur",
+          "expected": 1000
+        },
+        {
+          "input": {
+            "kwhM2": 500,
+            "area": 50,
+            "priceKwh": 0.3,
+            "heating": "oil"
+          },
+          "key": "energyClass",
+          "expected": "G"
+        }
+      ],
+      "note": "Simplified educational model with stated emission factors; an official DPE diagnostic is the reference document.",
+      "storageKey": "wave3-energy-label"
+    },
+    {
+      "n": 5,
+      "id": "retrofit-planner",
+      "name": "Retrofit Planner",
+      "category": "Environment",
+      "tagline": "Prioritise home retrofit works by savings, payback and comfort — without sponsored advice.",
+      "file": "apps/05-retrofit-planner.html",
+      "icon": "⬢",
+      "hue": 130,
+      "bytes": 10578,
+      "tests": [
+        {
+          "input": {
+            "budget": 6000,
+            "insulationCost": 6000,
+            "insulationSave": 600,
+            "heatingCost": 9000,
+            "heatingSave": 900,
+            "windowsCost": 5000,
+            "windowsSave": 250
+          },
+          "key": "bestFirstPaybackYears",
+          "expected": 10
+        },
+        {
+          "input": {
+            "budget": 20000,
+            "insulationCost": 6000,
+            "insulationSave": 600,
+            "heatingCost": 9000,
+            "heatingSave": 900,
+            "windowsCost": 5000,
+            "windowsSave": 250
+          },
+          "key": "planSavingEurYr",
+          "expected": 1750
+        }
+      ],
+      "note": "Estimates only; aid schemes change — verify on france-renov.gouv.fr and get several quotes.",
+      "storageKey": "wave3-retrofit-planner"
+    },
+    {
+      "n": 6,
+      "id": "carbon-ledger",
+      "name": "Carbon Ledger",
+      "category": "Environment",
+      "tagline": "A transparent personal carbon ledger with visible factors and reduction scenarios.",
+      "file": "apps/06-carbon-ledger.html",
+      "icon": "◐",
+      "hue": 160,
+      "bytes": 10036,
+      "tests": [
+        {
+          "input": {
+            "carKm": 10000,
+            "carL100": 10,
+            "flightsKm": 0,
+            "meatMeals": 0,
+            "homeKwh": 0
+          },
+          "key": "carKg",
+          "expected": 2310
+        },
+        {
+          "input": {
+            "carKm": 0,
+            "carL100": 6,
+            "flightsKm": 1000,
+            "meatMeals": 0,
+            "homeKwh": 0
+          },
+          "key": "flightsKg",
+          "expected": 255
+        }
+      ],
+      "note": "Factors: petrol 2.31 kgCO₂/L, flight 0.255 kg/km, meat meal 3.3 kg, home energy 0.12 kg/kWh (mixed). Educational orders of magnitude, cf. ADEME Base Carbone.",
+      "storageKey": "wave3-carbon-ledger"
+    },
+    {
+      "n": 7,
+      "id": "biodiversity-log",
+      "name": "Biodiversity Log",
+      "category": "Environment",
+      "tagline": "Log species counts and compute diversity (Shannon, richness, evenness) for a place over time.",
+      "file": "apps/07-biodiversity-log.html",
+      "icon": "❀",
+      "hue": 140,
+      "bytes": 9735,
+      "tests": [
+        {
+          "input": {
+            "counts": "10,10",
+            "visits": 1,
+            "areaM2": 100
+          },
+          "key": "shannonIndex",
+          "expected": 0.69
+        },
+        {
+          "input": {
+            "counts": "5",
+            "visits": 1,
+            "areaM2": 50
+          },
+          "key": "speciesRichness",
+          "expected": 1
+        }
+      ],
+      "note": "Citizen-science helper. Identify species carefully; share via established local schemes if you wish.",
+      "storageKey": "wave3-biodiversity-log"
+    },
+    {
+      "n": 8,
+      "id": "river-watch",
+      "name": "River Watch",
+      "category": "Environment",
+      "tagline": "Score a simple river water sample and track trends — an educational index, not a lab result.",
+      "file": "apps/08-river-watch.html",
+      "icon": "≈",
+      "hue": 200,
+      "bytes": 9947,
+      "tests": [
+        {
+          "input": {
+            "ph": 7.5,
+            "turbidity": 0,
+            "nitrate": 5,
+            "oxygen": 9,
+            "temp": 15
+          },
+          "key": "qualityIndex",
+          "expected": 100
+        },
+        {
+          "input": {
+            "ph": 7.5,
+            "turbidity": 50,
+            "nitrate": 10,
+            "oxygen": 8,
+            "temp": 15
+          },
+          "key": "qualityIndex",
+          "expected": 75
+        }
+      ],
+      "note": "Educational index only. Official water quality comes from accredited labs and public agencies.",
+      "storageKey": "wave3-river-watch"
+    },
+    {
+      "n": 9,
+      "id": "air-diary",
+      "name": "Air Diary",
+      "category": "Environment",
+      "tagline": "Convert PM2.5 / PM10 / NO₂ readings into an AQI-style band and a personal exposure diary.",
+      "file": "apps/09-air-diary.html",
+      "icon": "☁",
+      "hue": 190,
+      "bytes": 10101,
+      "tests": [
+        {
+          "input": {
+            "pm25": 12,
+            "pm10": 10,
+            "no2": 10,
+            "hoursOut": 2
+          },
+          "key": "aqi",
+          "expected": 50
+        },
+        {
+          "input": {
+            "pm25": 35.4,
+            "pm10": 10,
+            "no2": 10,
+            "hoursOut": 1
+          },
+          "key": "aqi",
+          "expected": 100
+        }
+      ],
+      "note": "US-EPA-style breakpoints for education. Local official indices (e.g. ATMO in France) may differ; this is not medical advice.",
+      "storageKey": "wave3-air-diary"
+    },
+    {
+      "n": 10,
+      "id": "heat-safety",
+      "name": "Heat Safety Planner",
+      "category": "Environment",
+      "tagline": "Heat index, shade/water planning and a check-in routine for hot days.",
+      "file": "apps/10-heat-safety.html",
+      "icon": "☀",
+      "hue": 35,
+      "bytes": 9978,
+      "tests": [
+        {
+          "input": {
+            "temp": 30,
+            "humidity": 70,
+            "hoursOut": 2,
+            "effort": "moderate"
+          },
+          "key": "waterLitres",
+          "expected": 1.5
+        },
+        {
+          "input": {
+            "temp": 20,
+            "humidity": 40,
+            "hoursOut": 1,
+            "effort": "light"
+          },
+          "key": "heatIndexC",
+          "expected": 20
+        }
+      ],
+      "note": "General prevention information, not medical advice. Follow official heatwave guidance.",
+      "storageKey": "wave3-heat-safety"
+    },
+    {
+      "n": 11,
+      "id": "flood-ready",
+      "name": "Flood Ready",
+      "category": "Environment",
+      "tagline": "Estimate flood exposure at home and score your household readiness checklist.",
+      "file": "apps/11-flood-ready.html",
+      "icon": "≋",
+      "hue": 205,
+      "bytes": 9865,
+      "tests": [
+        {
+          "input": {
+            "depthCm": 100,
+            "floorArea": 50,
+            "readinessItems": 12,
+            "distanceRiverM": 1000
+          },
+          "key": "waterVolumeM3",
+          "expected": 50
+        },
+        {
+          "input": {
+            "depthCm": 0,
+            "floorArea": 50,
+            "readinessItems": 6,
+            "distanceRiverM": 1000
+          },
+          "key": "readinessPct",
+          "expected": 50
+        }
+      ],
+      "note": "Preparedness helper. Official flood maps and alerts (e.g. Vigicrues, Géorisques in France) are the reference.",
+      "storageKey": "wave3-flood-ready"
+    },
+    {
+      "n": 12,
+      "id": "vote-planner",
+      "name": "Vote Planner",
+      "category": "Society & Rights",
+      "tagline": "A non-partisan voting-day planner: registration checks, documents and time budget.",
+      "file": "apps/12-vote-planner.html",
+      "icon": "✓",
+      "hue": 260,
+      "bytes": 10119,
+      "tests": [
+        {
+          "input": {
+            "daysToElection": 10,
+            "travelMin": 10,
+            "queueMin": 5,
+            "registered": "no",
+            "proxy": "no"
+          },
+          "key": "registrationUrgent",
+          "expected": 1
+        },
+        {
+          "input": {
+            "daysToElection": 60,
+            "travelMin": 20,
+            "queueMin": 10,
+            "registered": "yes",
+            "proxy": "no"
+          },
+          "key": "timeBudgetMin",
+          "expected": 55
+        }
+      ],
+      "note": "Non-partisan logistics only. Rules and deadlines: official electoral information for your country/commune.",
+      "storageKey": "wave3-vote-planner"
+    },
+    {
+      "n": 13,
+      "id": "public-budget",
+      "name": "Public Budget Explorer",
+      "category": "Society & Rights",
+      "tagline": "Allocate a public budget, see per-person amounts and compare priorities transparently.",
+      "file": "apps/13-public-budget.html",
+      "icon": "◫",
+      "hue": 230,
+      "bytes": 10110,
+      "tests": [
+        {
+          "input": {
+            "totalBn": 68,
+            "populationM": 68,
+            "healthPct": 50,
+            "educationPct": 0,
+            "climatePct": 0,
+            "defencePct": 0
+          },
+          "key": "perPersonEur",
+          "expected": 1000
+        },
+        {
+          "input": {
+            "totalBn": 100,
+            "populationM": 50,
+            "healthPct": 10,
+            "educationPct": 10,
+            "climatePct": 10,
+            "defencePct": 10
+          },
+          "key": "otherPct",
+          "expected": 60
+        }
+      ],
+      "note": "Educational sandbox with your own figures; use official budget documents for real numbers.",
+      "storageKey": "wave3-public-budget"
+    },
+    {
+      "n": 14,
+      "id": "civic-report",
+      "name": "Civic Report Desk",
+      "category": "Society & Rights",
+      "tagline": "Draft and prioritise neighbourhood reports (potholes, lighting, dumping) with follow-up dates.",
+      "file": "apps/14-civic-report.html",
+      "icon": "⚑",
+      "hue": 15,
+      "bytes": 10108,
+      "tests": [
+        {
+          "input": {
+            "issue": "water-leak",
+            "danger": 5,
+            "peopleAffected": 100,
+            "daysOpen": 1
+          },
+          "key": "priorityScore",
+          "expected": 100
+        },
+        {
+          "input": {
+            "issue": "other",
+            "danger": 1,
+            "peopleAffected": 0,
+            "daysOpen": 30
+          },
+          "key": "overdue",
+          "expected": 1
+        }
+      ],
+      "note": "Use your municipality official reporting channel; this app only helps you organise and follow up.",
+      "storageKey": "wave3-civic-report"
+    },
+    {
+      "n": 15,
+      "id": "mutual-aid",
+      "name": "Mutual Aid Matcher",
+      "category": "Society & Rights",
+      "tagline": "Match neighbourhood needs and offers by category, distance and availability.",
+      "file": "apps/15-mutual-aid.html",
+      "icon": "⇄",
+      "hue": 170,
+      "bytes": 9906,
+      "tests": [
+        {
+          "input": {
+            "needs": "a,b",
+            "offers": "b,c",
+            "distanceKm": 0,
+            "hoursWeek": 4
+          },
+          "key": "matches",
+          "expected": 1
+        },
+        {
+          "input": {
+            "needs": "a",
+            "offers": "c",
+            "distanceKm": 10,
+            "hoursWeek": 0
+          },
+          "key": "matches",
+          "expected": 0
+        }
+      ],
+      "note": "Community organising helper. Meet safely, respect privacy, never share sensitive data.",
+      "storageKey": "wave3-mutual-aid"
+    },
+    {
+      "n": 16,
+      "id": "fact-check-lab",
+      "name": "Fact-Check Lab",
+      "category": "Society & Rights",
+      "tagline": "Slow down a viral claim: evidence quality, source diversity and what would change your mind.",
+      "file": "apps/16-fact-check-lab.html",
+      "icon": "?",
+      "hue": 275,
+      "bytes": 10136,
+      "tests": [
+        {
+          "input": {
+            "primarySources": 2,
+            "independentSources": 2,
+            "anonymousOnly": 0,
+            "emotionalHooks": 0,
+            "dateKnown": "yes"
+          },
+          "key": "evidenceScore",
+          "expected": 90
+        },
+        {
+          "input": {
+            "primarySources": 0,
+            "independentSources": 0,
+            "anonymousOnly": 1,
+            "emotionalHooks": 3,
+            "dateKnown": "no"
+          },
+          "key": "evidenceScore",
+          "expected": 0
+        }
+      ],
+      "note": "Method helper, not an oracle: it scores your evidence process, never declares absolute truth.",
+      "storageKey": "wave3-fact-check-lab"
+    },
+    {
+      "n": 17,
+      "id": "worker-hours",
+      "name": "Worker Hours Check",
+      "category": "Society & Rights",
+      "tagline": "Check worked hours, overtime and rest with configurable thresholds you set from your contract.",
+      "file": "apps/17-worker-hours.html",
+      "icon": "◷",
+      "hue": 240,
+      "bytes": 10151,
+      "tests": [
+        {
+          "input": {
+            "hoursWeek": 40,
+            "contractHours": 35,
+            "hourlyRate": 10,
+            "overtimePremiumPct": 50,
+            "restDays": 2
+          },
+          "key": "grossWeekEur",
+          "expected": 425
+        },
+        {
+          "input": {
+            "hoursWeek": 35,
+            "contractHours": 35,
+            "hourlyRate": 10,
+            "overtimePremiumPct": 25,
+            "restDays": 2
+          },
+          "key": "overtimeHours",
+          "expected": 0
+        }
+      ],
+      "note": "Simulation with your own contract figures — not legal advice. Unions, labour inspectorate and official sites give authoritative rules.",
+      "storageKey": "wave3-worker-hours"
+    },
+    {
+      "n": 18,
+      "id": "consumer-shield",
+      "name": "Consumer Shield",
+      "category": "Society & Rights",
+      "tagline": "Track purchase dates, warranty windows and cooling-off countdowns with letter-ready summaries.",
+      "file": "apps/18-consumer-shield.html",
+      "icon": "⛨",
+      "hue": 200,
+      "bytes": 10300,
+      "tests": [
+        {
+          "input": {
+            "daysSincePurchase": 5,
+            "warrantyMonths": 24,
+            "coolingOffDays": 14,
+            "price": 100,
+            "bought": "online"
+          },
+          "key": "coolingDaysLeft",
+          "expected": 9
+        },
+        {
+          "input": {
+            "daysSincePurchase": 800,
+            "warrantyMonths": 24,
+            "coolingOffDays": 14,
+            "price": 100,
+            "bought": "in-store"
+          },
+          "key": "warrantyDaysLeft",
+          "expected": 0
+        }
+      ],
+      "note": "Organisation aid with configurable windows — consumer law varies; verify on official consumer guidance.",
+      "storageKey": "wave3-consumer-shield"
+    },
+    {
+      "n": 19,
+      "id": "city-access-audit",
+      "name": "City Access Audit",
+      "category": "Society & Rights",
+      "tagline": "Audit a route or building for accessibility barriers with weighted scoring.",
+      "file": "apps/19-city-access-audit.html",
+      "icon": "♿",
+      "hue": 215,
+      "bytes": 9951,
+      "tests": [
+        {
+          "input": {
+            "stepsNoRamp": 0,
+            "narrowDoors": 0,
+            "noTactile": 0,
+            "poorLighting": 0,
+            "seating": 5
+          },
+          "key": "accessScore",
+          "expected": 100
+        },
+        {
+          "input": {
+            "stepsNoRamp": 10,
+            "narrowDoors": 2,
+            "noTactile": 0,
+            "poorLighting": 0,
+            "seating": 0
+          },
+          "key": "grade",
+          "expected": "E"
+        }
+      ],
+      "note": "Citizen audit helper; official accessibility standards and diagnostics remain the reference.",
+      "storageKey": "wave3-city-access-audit"
+    },
+    {
+      "n": 20,
+      "id": "school-access-plan",
+      "name": "School Access Plan",
+      "category": "Society & Rights",
+      "tagline": "Map learning barriers to supports and review dates for an inclusive school plan.",
+      "file": "apps/20-school-access-plan.html",
+      "icon": "✎",
+      "hue": 285,
+      "bytes": 9843,
+      "tests": [
+        {
+          "input": {
+            "barriers": 4,
+            "supportsInPlace": 4,
+            "reviewWeeks": 4,
+            "meetingsHeld": 2
+          },
+          "key": "supportCoveragePct",
+          "expected": 100
+        },
+        {
+          "input": {
+            "barriers": 5,
+            "supportsInPlace": 2,
+            "reviewWeeks": 0,
+            "meetingsHeld": 1
+          },
+          "key": "unsupportedBarriers",
+          "expected": 3
+        }
+      ],
+      "note": "Planning helper for families/schools; formal plans follow official education procedures.",
+      "storageKey": "wave3-school-access-plan"
+    },
+    {
+      "n": 21,
+      "id": "multimodal-trip",
+      "name": "Multimodal Trip Compare",
+      "category": "Mobility & Travel",
+      "tagline": "Compare walk/bike/transit/car legs on time, cost and CO₂ with a Pareto-style ranking.",
+      "file": "apps/21-multimodal-trip.html",
+      "icon": "⇌",
+      "hue": 185,
+      "bytes": 10250,
+      "tests": [
+        {
+          "input": {
+            "distanceKm": 10,
+            "transitMin": 30,
+            "transitCost": 2,
+            "carMin": 20,
+            "carCost": 10,
+            "bikeMin": 40
+          },
+          "key": "carCo2Kg",
+          "expected": 1.9
+        },
+        {
+          "input": {
+            "distanceKm": 20,
+            "transitMin": 40,
+            "transitCost": 3,
+            "carMin": 35,
+            "carCost": 12,
+            "bikeMin": 70
+          },
+          "key": "transitCo2Kg",
+          "expected": 0.7
+        }
+      ],
+      "note": "Emission factors are planning averages; local transit data remains authoritative for times.",
+      "storageKey": "wave3-multimodal-trip"
+    },
+    {
+      "n": 22,
+      "id": "transit-headway",
+      "name": "Transit Headway Lab",
+      "category": "Mobility & Travel",
+      "tagline": "Generate a timetable from headways and estimate waiting time and connection buffers.",
+      "file": "apps/22-transit-headway.html",
+      "icon": "≣",
+      "hue": 195,
+      "bytes": 9964,
+      "tests": [
+        {
+          "input": {
+            "headwayMin": 10,
+            "firstHour": 6,
+            "lastHour": 22,
+            "rideMin": 20,
+            "transferBufferMin": 5
+          },
+          "key": "departures",
+          "expected": 97
+        },
+        {
+          "input": {
+            "headwayMin": 20,
+            "firstHour": 7,
+            "lastHour": 23,
+            "rideMin": 30,
+            "transferBufferMin": 10
+          },
+          "key": "averageWaitMin",
+          "expected": 10
+        }
+      ],
+      "note": "Planning model from your inputs; check the operator timetable for real services.",
+      "storageKey": "wave3-transit-headway"
+    },
+    {
+      "n": 23,
+      "id": "bike-route-safety",
+      "name": "Bike Route Safety",
+      "category": "Mobility & Travel",
+      "tagline": "Score a cycling route by protected lanes, traffic, junctions and climb.",
+      "file": "apps/23-bike-route-safety.html",
+      "icon": "⚙",
+      "hue": 145,
+      "bytes": 9957,
+      "tests": [
+        {
+          "input": {
+            "distanceKm": 10,
+            "protectedPct": 100,
+            "busyJunctions": 0,
+            "climbM": 0,
+            "avgSpeed": 20
+          },
+          "key": "rideMinutes",
+          "expected": 30
+        },
+        {
+          "input": {
+            "distanceKm": 5,
+            "protectedPct": 0,
+            "busyJunctions": 10,
+            "climbM": 200,
+            "avgSpeed": 15
+          },
+          "key": "safetyScore",
+          "expected": 0
+        }
+      ],
+      "note": "Personal planning score, not an official safety rating. Ride defensively and follow local rules.",
+      "storageKey": "wave3-bike-route-safety"
+    },
+    {
+      "n": 24,
+      "id": "parking-optimizer",
+      "name": "Parking Optimizer",
+      "category": "Mobility & Travel",
+      "tagline": "Hourly vs daily cap vs monthly pass: find the break-even point before you pay.",
+      "file": "apps/24-parking-optimizer.html",
+      "icon": "P",
+      "hue": 225,
+      "bytes": 9922,
+      "tests": [
+        {
+          "input": {
+            "hours": 10,
+            "hourly": 2,
+            "dailyCap": 15,
+            "daysMonth": 10,
+            "monthlyPass": 100
+          },
+          "key": "costPerDayEur",
+          "expected": 15
+        },
+        {
+          "input": {
+            "hours": 5,
+            "hourly": 2,
+            "dailyCap": 20,
+            "daysMonth": 10,
+            "monthlyPass": 80
+          },
+          "key": "passSavingEur",
+          "expected": 20
+        }
+      ],
+      "note": "Uses tariffs you enter; verify current prices and restrictions on site.",
+      "storageKey": "wave3-parking-optimizer"
+    },
+    {
+      "n": 25,
+      "id": "travel-budget-fx",
+      "name": "Travel Budget FX",
+      "category": "Mobility & Travel",
+      "tagline": "Multi-currency trip budget with daily burn rate and end-of-trip forecast.",
+      "file": "apps/25-travel-budget-fx.html",
+      "icon": "¤",
+      "hue": 45,
+      "bytes": 10004,
+      "tests": [
+        {
+          "input": {
+            "budgetEur": 1000,
+            "spentEur": 400,
+            "daysElapsed": 4,
+            "daysTotal": 10,
+            "fxRate": 1
+          },
+          "key": "forecastTotalEur",
+          "expected": 1000
+        },
+        {
+          "input": {
+            "budgetEur": 1000,
+            "spentEur": 200,
+            "daysElapsed": 2,
+            "daysTotal": 10,
+            "fxRate": 2
+          },
+          "key": "remainingLocal",
+          "expected": 1600
+        }
+      ],
+      "note": "Enter your own exchange rate; card/bank rates and fees differ.",
+      "storageKey": "wave3-travel-budget-fx"
+    },
+    {
+      "n": 26,
+      "id": "itinerary-optimizer",
+      "name": "Itinerary Optimizer",
+      "category": "Mobility & Travel",
+      "tagline": "Order stops with nearest-neighbour + 2-opt on haversine distances.",
+      "file": "apps/26-itinerary-optimizer.html",
+      "icon": "⌖",
+      "hue": 175,
+      "bytes": 10548,
+      "tests": [
+        {
+          "input": {
+            "stops": "0,0;0,1",
+            "speedKmh": 60,
+            "visitMin": 30
+          },
+          "key": "routeKm",
+          "expected": 111.19
+        },
+        {
+          "input": {
+            "stops": "48.85,2.35",
+            "speedKmh": 20,
+            "visitMin": 45
+          },
+          "key": "totalMinutes",
+          "expected": 45
+        }
+      ],
+      "note": "Offline straight-line optimisation; check real routes, opening hours and accessibility before going.",
+      "storageKey": "wave3-itinerary-optimizer"
+    },
+    {
+      "n": 27,
+      "id": "offline-map-pack",
+      "name": "Offline Map Pack Planner",
+      "category": "Mobility & Travel",
+      "tagline": "Estimate map tile counts and storage for an offline area before you download anything.",
+      "file": "apps/27-offline-map-pack.html",
+      "icon": "▦",
+      "hue": 205,
+      "bytes": 9865,
+      "tests": [
+        {
+          "input": {
+            "widthKm": 1,
+            "heightKm": 1,
+            "maxZoom": 10,
+            "tileKb": 10
+          },
+          "key": "estimatedTiles",
+          "expected": 1
+        },
+        {
+          "input": {
+            "widthKm": 10,
+            "heightKm": 10,
+            "maxZoom": 12,
+            "tileKb": 20
+          },
+          "key": "storageMb",
+          "expected": 0.1
+        }
+      ],
+      "note": "Estimator only. OpenStreetMap data is ODbL; tile services have their own policies — use an app/provider that allows offline packs.",
+      "storageKey": "wave3-offline-map-pack"
+    },
+    {
+      "n": 28,
+      "id": "hike-safety",
+      "name": "Hike Safety Planner",
+      "category": "Mobility & Travel",
+      "tagline": "Naismith pace, water, energy and daylight margin for a day hike.",
+      "file": "apps/28-hike-safety.html",
+      "icon": "▲",
+      "hue": 120,
+      "bytes": 9932,
+      "tests": [
+        {
+          "input": {
+            "distanceKm": 10,
+            "ascentM": 600,
+            "daylightHours": 10,
+            "packKg": 0,
+            "temp": 15
+          },
+          "key": "movingHours",
+          "expected": 3
+        },
+        {
+          "input": {
+            "distanceKm": 5,
+            "ascentM": 0,
+            "daylightHours": 8,
+            "packKg": 10,
+            "temp": 15
+          },
+          "key": "energyKcal",
+          "expected": 560
+        }
+      ],
+      "note": "Planning estimates, not a safety guarantee. Mountain weather and terrain change everything.",
+      "storageKey": "wave3-hike-safety"
+    },
+    {
+      "n": 29,
+      "id": "ev-charge-planner",
+      "name": "EV Charge Planner",
+      "category": "Mobility & Travel",
+      "tagline": "Charging time with taper curve, cost and battery-friendly target charge.",
+      "file": "apps/29-ev-charge-planner.html",
+      "icon": "⚡",
+      "hue": 160,
+      "bytes": 9967,
+      "tests": [
+        {
+          "input": {
+            "batteryKwh": 50,
+            "fromPct": 0,
+            "toPct": 60,
+            "chargerKw": 50,
+            "priceKwh": 0.4
+          },
+          "key": "chargeMinutes",
+          "expected": 36
+        },
+        {
+          "input": {
+            "batteryKwh": 100,
+            "fromPct": 20,
+            "toPct": 80,
+            "chargerKw": 100,
+            "priceKwh": 0.5
+          },
+          "key": "costEur",
+          "expected": 30
+        }
+      ],
+      "note": "Generic taper model; your car and charger curves differ.",
+      "storageKey": "wave3-ev-charge-planner"
+    },
+    {
+      "n": 30,
+      "id": "carpool-match",
+      "name": "Carpool Matcher",
+      "category": "Mobility & Travel",
+      "tagline": "Detour, seats and fair cost split for a shared ride.",
+      "file": "apps/30-carpool-match.html",
+      "icon": "◎",
+      "hue": 190,
+      "bytes": 9834,
+      "tests": [
+        {
+          "input": {
+            "directKm": 100,
+            "detourKm": 0,
+            "passengers": 1,
+            "costPerKm": 0.3,
+            "tolls": 0
+          },
+          "key": "perPersonEur",
+          "expected": 15
+        },
+        {
+          "input": {
+            "directKm": 50,
+            "detourKm": 10,
+            "passengers": 3,
+            "costPerKm": 0.25,
+            "tolls": 5
+          },
+          "key": "totalCostEur",
+          "expected": 20
+        }
+      ],
+      "note": "Cost-sharing helper; insurance and platform rules are your responsibility to check.",
+      "storageKey": "wave3-carpool-match"
+    },
+    {
+      "n": 31,
+      "id": "timezone-planner",
+      "name": "Timezone Meeting Planner",
+      "category": "Mobility & Travel",
+      "tagline": "Find humane meeting hours across time zones using your browser Intl data.",
+      "file": "apps/31-timezone-planner.html",
+      "icon": "◐",
+      "hue": 250,
+      "bytes": 9899,
+      "tests": [
+        {
+          "input": {
+            "utcHour": 12,
+            "durationMin": 60,
+            "zones": "UTC"
+          },
+          "key": "outsideWorkHours",
+          "expected": 0
+        },
+        {
+          "input": {
+            "utcHour": 2,
+            "durationMin": 60,
+            "zones": "UTC"
+          },
+          "key": "outsideWorkHours",
+          "expected": 1
+        }
+      ],
+      "note": "Uses built-in Intl timezone data, fully offline. DST transitions deserve a manual check.",
+      "storageKey": "wave3-timezone-planner"
+    },
+    {
+      "n": 32,
+      "id": "address-cleaner",
+      "name": "Address Cleaner",
+      "category": "Mobility & Travel",
+      "tagline": "Normalise a French-style address and score completeness before any official lookup.",
+      "file": "apps/32-address-cleaner.html",
+      "icon": "⌘",
+      "hue": 210,
+      "bytes": 9796,
+      "tests": [
+        {
+          "input": {
+            "address": "12 rue des Lilas",
+            "postcode": "59000",
+            "city": "Lille"
+          },
+          "key": "completenessPct",
+          "expected": 100
+        },
+        {
+          "input": {
+            "address": "rue",
+            "postcode": "59",
+            "city": ""
+          },
+          "key": "completenessPct",
+          "expected": 0
+        }
+      ],
+      "note": "Local normalisation only. The optional BAN API (Licence Ouverte) is documented in the README; nothing is sent by this file.",
+      "storageKey": "wave3-address-cleaner"
+    },
+    {
+      "n": 33,
+      "id": "room-layout",
+      "name": "Room Layout Planner",
+      "category": "Home & Family",
+      "tagline": "Check furniture fit, walkways and free floor area on a simple grid model.",
+      "file": "apps/33-room-layout.html",
+      "icon": "▭",
+      "hue": 30,
+      "bytes": 9734,
+      "tests": [
+        {
+          "input": {
+            "roomW": 4,
+            "roomL": 5,
+            "furnitureM2": 10,
+            "mainWalkwayCm": 90
+          },
+          "key": "freePct",
+          "expected": 50
+        },
+        {
+          "input": {
+            "roomW": 3,
+            "roomL": 3,
+            "furnitureM2": 8,
+            "mainWalkwayCm": 60
+          },
+          "key": "walkwayOk",
+          "expected": 0
+        }
+      ],
+      "note": "Planning model; measure doors, radiators and skirting before buying.",
+      "storageKey": "wave3-room-layout"
+    },
+    {
+      "n": 34,
+      "id": "solar-roof",
+      "name": "Solar Roof Estimator",
+      "category": "Home & Family",
+      "tagline": "Panels, yearly yield and payback from roof area, orientation and local sun hours.",
+      "file": "apps/34-solar-roof.html",
+      "icon": "☼",
+      "hue": 45,
+      "bytes": 10392,
+      "tests": [
+        {
+          "input": {
+            "roofM2": 25,
+            "sunHours": 1000,
+            "orientation": "south",
+            "priceKwh": 0.25,
+            "installCost": 8500,
+            "selfUsePct": 100
+          },
+          "key": "annualYieldKwh",
+          "expected": 4250
+        },
+        {
+          "input": {
+            "roofM2": 10,
+            "sunHours": 1000,
+            "orientation": "north",
+            "priceKwh": 0.2,
+            "installCost": 5000,
+            "selfUsePct": 50
+          },
+          "key": "capacityKwp",
+          "expected": 2
+        }
+      ],
+      "note": "Order-of-magnitude estimator; installer studies, grid rules and aid schemes decide the real project.",
+      "storageKey": "wave3-solar-roof"
+    },
+    {
+      "n": 35,
+      "id": "water-leak-lab",
+      "name": "Water Leak Lab",
+      "category": "Home & Family",
+      "tagline": "Spot leaks from meter readings: night flow, daily use and cost of a drip.",
+      "file": "apps/35-water-leak-lab.html",
+      "icon": "💧",
+      "hue": 200,
+      "bytes": 9916,
+      "tests": [
+        {
+          "input": {
+            "readingStart": 100,
+            "readingEnd": 101,
+            "days": 10,
+            "people": 2,
+            "priceM3": 5
+          },
+          "key": "litresPerPersonDay",
+          "expected": 50
+        },
+        {
+          "input": {
+            "readingStart": 0,
+            "readingEnd": 7,
+            "days": 7,
+            "people": 1,
+            "priceM3": 4
+          },
+          "key": "costEur",
+          "expected": 28
+        }
+      ],
+      "note": "Meter arithmetic helper; a plumber confirms real leaks.",
+      "storageKey": "wave3-water-leak-lab"
+    },
+    {
+      "n": 36,
+      "id": "waste-sort-lab",
+      "name": "Waste Sort Lab",
+      "category": "Home & Family",
+      "tagline": "Learn sorting rules with a quiz engine and track your diversion rate.",
+      "file": "apps/36-waste-sort-lab.html",
+      "icon": "♻",
+      "hue": 135,
+      "bytes": 9742,
+      "tests": [
+        {
+          "input": {
+            "correct": 9,
+            "questions": 10,
+            "recycledKg": 7,
+            "landfillKg": 3
+          },
+          "key": "diversionPct",
+          "expected": 70
+        },
+        {
+          "input": {
+            "correct": 5,
+            "questions": 10,
+            "recycledKg": 1,
+            "landfillKg": 9
+          },
+          "key": "quizPct",
+          "expected": 50
+        }
+      ],
+      "note": "Local sorting rules differ — your commune guide wins over any generic quiz.",
+      "storageKey": "wave3-waste-sort-lab"
+    },
+    {
+      "n": 37,
+      "id": "repair-cafe",
+      "name": "Repair Café Decider",
+      "category": "Home & Family",
+      "tagline": "Repair vs replace: cost, remaining life, parts availability and embodied carbon.",
+      "file": "apps/37-repair-cafe.html",
+      "icon": "🔧",
+      "hue": 20,
+      "bytes": 10345,
+      "tests": [
+        {
+          "input": {
+            "repairCost": 60,
+            "replaceCost": 600,
+            "ageYears": 5,
+            "expectedLife": 10,
+            "parts": "available"
+          },
+          "key": "repairEurPerYear",
+          "expected": 12
+        },
+        {
+          "input": {
+            "repairCost": 500,
+            "replaceCost": 400,
+            "ageYears": 11,
+            "expectedLife": 12,
+            "parts": "unavailable"
+          },
+          "key": "repairScore",
+          "expected": 0
+        }
+      ],
+      "note": "Decision helper; safety-critical repairs (gas, mains electrics) belong to qualified professionals.",
+      "storageKey": "wave3-repair-cafe"
+    },
+    {
+      "n": 38,
+      "id": "neighbour-lending",
+      "name": "Neighbour Lending",
+      "category": "Home & Family",
+      "tagline": "Lend tools and gear with due dates, condition notes and gentle overdue maths.",
+      "file": "apps/38-neighbour-lending.html",
+      "icon": "⇄",
+      "hue": 165,
+      "bytes": 9729,
+      "tests": [
+        {
+          "input": {
+            "itemsOut": 2,
+            "overdue": 1,
+            "avgValue": 50,
+            "loansDone": 8
+          },
+          "key": "valueOutEur",
+          "expected": 100
+        },
+        {
+          "input": {
+            "itemsOut": 0,
+            "overdue": 0,
+            "avgValue": 50,
+            "loansDone": 0
+          },
+          "key": "communityTrustPct",
+          "expected": 100
+        }
+      ],
+      "note": "Trust-based helper; agree condition and return date at handover.",
+      "storageKey": "wave3-neighbour-lending"
+    },
+    {
+      "n": 39,
+      "id": "family-tree",
+      "name": "Family Tree Explorer",
+      "category": "Home & Family",
+      "tagline": "Generations, ancestor counts and relationship distance on a simple pedigree model.",
+      "file": "apps/39-family-tree.html",
+      "icon": "🌳",
+      "hue": 125,
+      "bytes": 9885,
+      "tests": [
+        {
+          "input": {
+            "generations": 3,
+            "knownAncestors": 7,
+            "oldestYear": 1926,
+            "currentYear": 2026
+          },
+          "key": "completenessPct",
+          "expected": 100
+        },
+        {
+          "input": {
+            "generations": 4,
+            "knownAncestors": 15,
+            "oldestYear": 1900,
+            "currentYear": 2026
+          },
+          "key": "ancestorSlots",
+          "expected": 15
+        }
+      ],
+      "note": "Genealogy helper. Only publish information about living people with their consent.",
+      "storageKey": "wave3-family-tree"
+    },
+    {
+      "n": 40,
+      "id": "sunlight-rooms",
+      "name": "Sunlight Rooms",
+      "category": "Home & Family",
+      "tagline": "Solar altitude, shadow length and daylight hours for a latitude and date.",
+      "file": "apps/40-sunlight-rooms.html",
+      "icon": "◑",
+      "hue": 50,
+      "bytes": 9977,
+      "tests": [
+        {
+          "input": {
+            "latitude": 0,
+            "dayOfYear": 80,
+            "buildingHeightM": 10,
+            "distanceM": 20
+          },
+          "key": "daylightHours",
+          "expected": 12
+        },
+        {
+          "input": {
+            "latitude": 48.85,
+            "dayOfYear": 172,
+            "buildingHeightM": 12,
+            "distanceM": 18
+          },
+          "key": "noonAltitudeDeg",
+          "expected": 64.6
+        }
+      ],
+      "note": "Astronomy approximation for planning visits; trees, balconies and weather matter too.",
+      "storageKey": "wave3-sunlight-rooms"
+    }
+  ]
+}
