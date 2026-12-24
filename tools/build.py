@@ -91,7 +91,7 @@ for i,(slug,name,cat,icon,hue,tag,fields,engine,tests,note) in enumerate(APPS,1)
 <label class="btn secondary" for="importFile" style="margin:0">Import JSON</label><input id="importFile" type="file" accept="application/json" class="skip">
 <button id="clear" class="danger" type="button">Delete all records</button>
 <a class="btn secondary" href="../index.html">← All Wave 3 apps</a></div></section>
-</main><footer class="wrap">Original free software under the MIT licence. No account, no ads, no tracking, works from file:// offline.</footer>
+</main><footer class="wrap">Original free software. No account, no ads, no tracking, works from file:// offline.</footer>
 <script>
 const KEY='wave3-{slug}';const SAMPLE={json.dumps(sample)};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const r0=v=>Math.round(v);const r1=v=>Math.round(v*10)/10;const r2=v=>Math.round(v*100)/100;
@@ -117,7 +117,7 @@ index=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <main id="main" class="wrap"><label for="q">Search the catalogue</label>
 <input id="q" type="search" placeholder="Try: flood, train, warranty, solar, vote…" autocomplete="off">
 <p id="shown" aria-live="polite"></p><div class="grid" id="cards">{cards}</div></main>
-<footer class="wrap">MIT licence. Educational simulations where stated — not legal or medical advice. Data stays in your browser; every app exports/imports JSON.</footer>
+<footer class="wrap">Educational simulations where stated — not legal or medical advice. Data stays in your browser; every app exports/imports JSON.</footer>
 <script>const q=document.querySelector('#q'),cards=[...document.querySelectorAll('#cards .card')],shown=document.querySelector('#shown');
 function f(){{const s=q.value.toLowerCase().trim();let n=0;cards.forEach(c=>{{const ok=!s||c.dataset.search.includes(s);c.style.display=ok?'':'none';if(ok)n++}});shown.textContent=n+' of 40 apps shown'}}q.addEventListener('input',f);f();</script>
 </body></html>"""
